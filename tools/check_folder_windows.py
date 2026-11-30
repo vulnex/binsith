@@ -190,7 +190,9 @@ def console_interrupt(binary, base):
                     raise AssertionError('scanner did not reach active/queued checkpoint')
                 try:
                     manifest = json.loads((output / 'manifest.json').read_text(encoding='utf-8'))
-                except FileNotFoundError:
+                except (FileNotFoundError, PermissionError):
+                    # Atomic replacement can briefly deny a Windows read. The
+                    # existing deadline still fails persistent access errors.
                     pass
                 else:
                     if manifest['counters']['active'] == 1 and manifest['counters']['queued'] == 2:
