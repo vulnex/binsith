@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## 0.6.0-rc.1 — release candidate
+
+This candidate requires final-commit qualification before publication. Stable
+native downloads remain v0.5.0. It adds folder selection and completed-batch
+exports; it does not add executable-format parsing or execute scanned inputs.
+
+### Compatibility and operational scope
+
+- Single-file JSON and folder scans without selection retain their existing schema
+  versions. Selection flags require manifest version 2 and `selection_v1` support.
+- Completed-batch export accepts the released v0.5.0 artifact fixture. Incomplete
+  batches remain rejected; this is not interrupted-scan resume.
+- Physical FAT32 performance remains unqualified; direct output on the tested
+  macOS SMB mount remains unsupported. Use local output and scratch storage.
+- Packages remain unsigned. Checksums detect corruption, not publisher identity.
+
+### Dependency and CI maintenance
+
+- Upgrade TOML to 1.2 and refresh grouped dependency patches, with matching CLI
+  and fuzz dependency resolutions.
+- Use the supported macOS packaging runner, retry transient Windows manifest-read
+  sharing errors in bounded test polling, and avoid duplicate PR validation runs.
+
+- Qualify completed-batch export on each native CI platform using deterministic
+  duplicate-heavy, high-cardinality and large-finding workloads and measured RSS.
+
+### Features and fixes
+
 - Restore v0.5.0 native downloads using the unchanged tagged source and current
   privacy-safe packaging tools. The rebuilt archives have new SHA-256 checksums;
   they do not contain unreleased selection or batch-export features.

@@ -11,6 +11,34 @@ packages pass the gates below, with accurate source and version identity.
 The supported role remains static triage with analyst review. See CHANGELOG.md
 for consumer-visible behavior changes.
 
+## 0.6.0 candidate qualification
+
+The source candidate is **0.6.0-rc.1**. It includes folder include/exclude rules,
+depth/size limits, and completed-batch indicator export and summary rankings.
+The version bump does not qualify or publish native archives. Stable downloads
+remain v0.5.0 until a separately qualified release is published.
+
+Before promotion, run all local checks below and the hosted runtime, sanitizer
+and packaging jobs on the final committed candidate. Exercise completed-batch
+export with the released v0.5.0 fixture and duplicate-heavy, high-cardinality and
+large-finding synthetic workloads on each supported native platform. Record peak
+RSS and deterministic output checks; unavailable memory counters are inconclusive.
+The hosted runtime matrix runs 1,000 duplicate-heavy entries, 5,000 high-cardinality
+entries and 100 large-finding entries (1,000 repeated details), each twice. It
+requires deterministic output and a measured RSS gate pass. These are bounded
+qualification cases, not a throughput guarantee. Run extended sanitizer campaigns
+separately from the short CI smoke tests.
+
+Selection manifests use version 2 with `selection_v1`; ordinary folder manifests
+remain version 1. Preserve the released v0.5.0 compatibility fixture unchanged.
+Single-file and journal/report schema versions are unchanged. Batch export rejects
+incomplete batches and does not implement automatic scan resume.
+
+The storage, interruption and unsigned-package limitations below still apply.
+Do not infer v0.6 qualification from the historical v0.5 results. Candidate and
+final releases must each use their own exact version, committed source identity,
+checksums and successful post-merge package run.
+
 ## 0.5.0 scope and qualification
 
 Versioned candidate `5f16ff0` passed all six hosted runtime, sanitizer and package
