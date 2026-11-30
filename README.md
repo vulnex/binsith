@@ -17,8 +17,9 @@ Start with the [single-file quickstart](#quickstart-analyze-synthetic-input) or 
 See the [release notes](CHANGELOG.md) and [release procedure](RELEASE.md)
 for compatibility changes, packaging instructions, and promotion gates.
 
-**0.5.0** adds native folder scanning with bounded parallel workers, per-file
-reports, an outcome journal and a batch manifest.
+**0.6.0-rc.1** is the source release candidate for folder selection and combined
+batch exports. Stable downloads remain **0.5.0** until candidate qualification
+and publication are complete.
 
 ## Performance and reliability
 
@@ -65,8 +66,8 @@ have new checksums. Intentional author attribution is retained.
 
 The original archives were withdrawn; do not reuse their checksums. Versions
 0.4.2-rc.1 and 0.4.2 remain source-only. These rebuilt v0.5.0 binaries do not
-include the unreleased selection and batch-export features described below.
-To use those development features, [build from source](#build-and-verify).
+include the 0.6 release-candidate selection and batch-export features described below.
+To use those candidate features, [build from source](#build-and-verify).
 
 | Platform | Rebuilt 0.5.0 archive |
 | --- | --- |
@@ -774,7 +775,7 @@ Use the terminal record's `outcome.report.location` instead of guessing a filena
 Hard-linked files at distinct paths are separate entries. Display paths are for
 humans; the structured path field preserves native identities. Treat sharding and
 IDs as opaque when consuming reports. Version 0.5.0 batch artifacts have schema
-version 1. The unreleased selection controls below use manifest version 2 only
+version 1. The 0.6 selection controls below use manifest version 2 only
 when explicitly enabled; their journals and per-file reports remain version 1.
 
 After the recursive command completes, list its terminal results:
@@ -814,7 +815,7 @@ Indicator presence does not change folder exit codes. Zero eligible files is a
 valid successful run; policy skips alone do not imply a failed scan. Counts cover
 observed entries, not an atomic snapshot of a changing filesystem.
 
-### Select files (unreleased v0.6 development)
+### Select files (0.6 release candidate)
 
 These options require a build from the current source; published 0.5.0 packages
 remain unchanged. For example:
@@ -826,7 +827,7 @@ binsith samples --recursive -s --include '**/*.exe' --include '**/*.dll' --exclu
 This scans strings and indicators in selected `.exe` and `.dll` files up to
 100 MiB each, prunes cache directories, and limits recursive file depth to four.
 Omit `-s` for summary-only reports. These selection controls and the combined
-batch export below are development features, separate from the folder scanning
+batch export below are release-candidate features, separate from the folder scanning
 already available in published 0.5.0 packages.
 
 | Option | Meaning |
@@ -875,7 +876,7 @@ must understand that scope or reject the version. Scans without these flags reta
 version-1 manifests and existing selection behavior. Journal/report schemas are
 unchanged. Retry remains separate from selection.
 
-### Export a completed batch (unreleased v0.6 development)
+### Export a completed batch (0.6 release candidate)
 
 Current source builds can combine one completed batch without reopening its sample
 files. Published 0.5.0 packages do not contain this command:
@@ -1123,7 +1124,7 @@ noisy or missing measurements are inconclusive. Results contain local identity
 and paths, so keep them local. Omitting `--baseline-engine native` retains the
 older external-per-file baseline comparison.
 
-### Offline export qualification tooling (unreleased)
+### Offline export qualification tooling
 
 `tools/benchmark_batch_export.py` measures a fresh export process against synthetic
 completed-batch artifacts, with duplicate-heavy, high-cardinality and large-finding

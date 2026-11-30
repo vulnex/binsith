@@ -57,6 +57,21 @@ jobs:
         run: python -m unittest discover -s tools -p 'test_folder*.py'
       - name: JSON and CSV standard-consumer compatibility
         run: python tools/check_export_compatibility.py
+      - name: Completed-batch export qualification
+        shell: python
+        run: |
+          import json, pathlib, subprocess, sys
+          binary = pathlib.Path('target/release/binsith' + ('.exe' if sys.platform == 'win32' else ''))
+          cases = [('duplicate', 1000, 1), ('cardinality', 5000, 1), ('large', 100, 1000)]
+          for shape, entries, details in cases:
+              output = pathlib.Path('target') / f'export-qualification-{shape}.json'
+              subprocess.run([sys.executable, 'tools/benchmark_batch_export.py',
+                              '--binary', str(binary), '--entries', str(entries),
+                              '--shape', shape, '--details', str(details), '--runs', '2',
+                              '--output', str(output)], check=True)
+              report = json.loads(output.read_text())
+              if report['rss_gate']['verdict'] != 'pass':
+                  raise SystemExit(f'{shape}: memory qualification did not pass')
       # Raw qualification reports can contain local paths. Keep them on the runner.
       - name: Bounded CLI stress and benchmark smoke
         if: runner.os == 'Linux'
