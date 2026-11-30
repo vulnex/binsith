@@ -17,9 +17,8 @@ Start with the [single-file quickstart](#quickstart-analyze-synthetic-input) or 
 See the [release notes](CHANGELOG.md) and [release procedure](RELEASE.md)
 for compatibility changes, packaging instructions, and promotion gates.
 
-**0.6.0-rc.1** is the source release candidate for folder selection and combined
-batch exports. Stable downloads remain **0.5.0** until candidate qualification
-and publication are complete.
+**0.6.0** adds folder selection and combined batch exports to native folder
+scanning, with bounded processing and explicit coverage and provenance.
 
 ## Performance and reliability
 
@@ -58,22 +57,21 @@ and benchmark reproduction instructions.
 
 ## Download
 
-[Download v0.5.0](https://github.com/vulnex/binsith/releases/tag/v0.5.0).
-The macOS, Linux and Windows archives were rebuilt on 2026-09-30 from the exact
-v0.5.0 tagged source, with identifying build paths removed. Download the archive
-for your platform and `SHA256SUMS` from that release together: the rebuilt files
-have new checksums. Intentional author attribution is retained.
+[Download v0.6.0](https://github.com/vulnex/binsith/releases/tag/v0.6.0).
+Choose your native archive and download `SHA256SUMS` from the same release.
+Each archive contains `BUILD-INFO.json` with the version, source revision,
+source fingerprint and binary digest.
 
-The original archives were withdrawn; do not reuse their checksums. Versions
-0.4.2-rc.1 and 0.4.2 remain source-only. These rebuilt v0.5.0 binaries do not
-include the 0.6 release-candidate selection and batch-export features described below.
-To use those candidate features, [build from source](#build-and-verify).
+Historical 0.4.2-rc.1, 0.4.2 and original 0.5.0 archives were withdrawn because
+of identifying build paths. The v0.5.0 archives were rebuilt with path remapping
+and new checksums; do not reuse their original checksums. Versions 0.4.2-rc.1
+and 0.4.2 remain source-only. Version 0.5.0 lacks selection and batch export.
 
-| Platform | Rebuilt 0.5.0 archive |
+| Platform | 0.6.0 archive |
 | --- | --- |
-| macOS, Apple Silicon (ARM64) | `binsith-0.5.0-aarch64-apple-darwin.tar.gz` |
-| Linux, x86-64 (built on Ubuntu 22.04) | `binsith-0.5.0-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows, x86-64 | `binsith-0.5.0-x86_64-pc-windows-msvc.zip` |
+| macOS, Apple Silicon (ARM64) | `binsith-0.6.0-aarch64-apple-darwin.tar.gz` |
+| Linux, x86-64 (built on Ubuntu 22.04) | `binsith-0.6.0-x86_64-unknown-linux-gnu.tar.gz` |
+| Windows, x86-64 | `binsith-0.6.0-x86_64-pc-windows-msvc.zip` |
 
 Run these commands in the folder containing your download. Compare the hash with
 its filename's entry in `SHA256SUMS` before extracting. Archives are unsigned;
@@ -82,31 +80,31 @@ checksums detect corruption, not publisher authenticity.
 **macOS (Apple Silicon)**
 
 ```sh
-shasum -a 256 binsith-0.5.0-aarch64-apple-darwin.tar.gz
-tar -xzf binsith-0.5.0-aarch64-apple-darwin.tar.gz
-cd binsith-0.5.0-aarch64-apple-darwin
+shasum -a 256 binsith-0.6.0-aarch64-apple-darwin.tar.gz
+tar -xzf binsith-0.6.0-aarch64-apple-darwin.tar.gz
+cd binsith-0.6.0-aarch64-apple-darwin
 ./binsith --version
 ```
 
 **Linux (x86-64)**
 
 ```sh
-sha256sum binsith-0.5.0-x86_64-unknown-linux-gnu.tar.gz
-tar -xzf binsith-0.5.0-x86_64-unknown-linux-gnu.tar.gz
-cd binsith-0.5.0-x86_64-unknown-linux-gnu
+sha256sum binsith-0.6.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf binsith-0.6.0-x86_64-unknown-linux-gnu.tar.gz
+cd binsith-0.6.0-x86_64-unknown-linux-gnu
 ./binsith --version
 ```
 
 **Windows (PowerShell, x86-64)**
 
 ```powershell
-Get-FileHash .\binsith-0.5.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256
-Expand-Archive .\binsith-0.5.0-x86_64-pc-windows-msvc.zip -DestinationPath .
-Set-Location .\binsith-0.5.0-x86_64-pc-windows-msvc
+Get-FileHash .\binsith-0.6.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256
+Expand-Archive .\binsith-0.6.0-x86_64-pc-windows-msvc.zip -DestinationPath .
+Set-Location .\binsith-0.6.0-x86_64-pc-windows-msvc
 .\binsith.exe --version
 ```
 
-These examples use 0.5.0 filenames. For a newer release, substitute the filenames
+These examples use 0.6.0 filenames. For a newer release, substitute the filenames
 shown on its release page.
 
 ## Quickstart: analyze synthetic input
@@ -815,10 +813,10 @@ Indicator presence does not change folder exit codes. Zero eligible files is a
 valid successful run; policy skips alone do not imply a failed scan. Counts cover
 observed entries, not an atomic snapshot of a changing filesystem.
 
-### Select files (0.6 release candidate)
+### Select files (0.6.0)
 
-These options require a build from the current source; published 0.5.0 packages
-remain unchanged. For example:
+These options require 0.6.0 or later; published 0.5.0 packages remain unchanged.
+For example:
 
 ```sh
 binsith samples --recursive -s --include '**/*.exe' --include '**/*.dll' --exclude '**/cache/' --max-depth 4 --max-file-bytes 104857600 --output-dir selected-reports
@@ -827,7 +825,7 @@ binsith samples --recursive -s --include '**/*.exe' --include '**/*.dll' --exclu
 This scans strings and indicators in selected `.exe` and `.dll` files up to
 100 MiB each, prunes cache directories, and limits recursive file depth to four.
 Omit `-s` for summary-only reports. These selection controls and the combined
-batch export below are release-candidate features, separate from the folder scanning
+batch export below were added in 0.6.0, building on the folder scanning
 already available in published 0.5.0 packages.
 
 | Option | Meaning |
@@ -876,7 +874,7 @@ must understand that scope or reject the version. Scans without these flags reta
 version-1 manifests and existing selection behavior. Journal/report schemas are
 unchanged. Retry remains separate from selection.
 
-### Export a completed batch (0.6 release candidate)
+### Export a completed batch (0.6.0)
 
 Current source builds can combine one completed batch without reopening its sample
 files. Published 0.5.0 packages do not contain this command:

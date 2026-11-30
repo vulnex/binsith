@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-## 0.6.0-rc.1 — release candidate
+## 0.6.0 — 2026-11-30
 
-This candidate requires final-commit qualification before publication. Stable
-native downloads remain v0.5.0. It adds folder selection and completed-batch
-exports; it does not add executable-format parsing or execute scanned inputs.
+Promote the 0.6.0-rc.1 feature set without changes to scanner or importer logic.
+This release adds folder selection and completed-batch exports; it does not add
+executable-format parsing or execute scanned inputs. Native archives are built
+and qualified from the final versioned source rather than relabeled RC binaries.
 
 ### Compatibility and operational scope
 
