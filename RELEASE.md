@@ -11,12 +11,14 @@ packages pass the gates below, with accurate source and version identity.
 The supported role remains static triage with analyst review. See CHANGELOG.md
 for consumer-visible behavior changes.
 
-## 0.6.0 candidate qualification
+## 0.6.0 qualification
 
-The source candidate is **0.6.0-rc.1**. It includes folder include/exclude rules,
+The release source is **0.6.0**, following the published **0.6.0-rc.1** prerelease.
+It includes folder include/exclude rules,
 depth/size limits, and completed-batch indicator export and summary rankings.
-The version bump does not qualify or publish native archives. Stable downloads
-remain v0.5.0 until a separately qualified release is published.
+The version bump alone does not qualify or publish native archives. Promote
+v0.6.0 only after final-commit runtime, sanitizer and package checks pass.
+Do not relabel or reuse the RC archives.
 
 Before promotion, run all local checks below and the hosted runtime, sanitizer
 and packaging jobs on the final committed candidate. Exercise completed-batch
